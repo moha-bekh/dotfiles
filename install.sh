@@ -52,8 +52,19 @@ Manual steps left:
   - first `nvim` launch installs the plugins and LSPs
 MSG
   ;;
+ubuntu)
+  "$DIR/scripts/ubuntu/packages.sh"
+  "$DIR/scripts/link.sh"
+  cat <<'MSG'
+
+Manual steps left:
+  - log out and back in for zsh as the login shell (or 'exec zsh' now)
+  - first `nvim` launch installs the plugins and LSPs
+  - sign in: `gh auth login`, `claude`, `codex`
+MSG
+  ;;
 *)
-  warn "unsupported OS — only macOS, Arch, NixOS and 42 for now"
+  warn "unsupported OS — only macOS, Arch, NixOS, 42 and Ubuntu (server) for now"
   exit 1
   ;;
 esac

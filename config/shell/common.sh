@@ -1,6 +1,11 @@
 # Shared between macOS and Arch (and NixOS later): sourced from config/shell/zsh.sh.
 
 # --- Environment ---
+# Over ssh from a terminal the server has no terminfo for (xterm-ghostty on
+# an older ncurses...), fall back to one it knows, or clear/tmux/nvim break.
+if command -v infocmp >/dev/null && ! infocmp "$TERM" >/dev/null 2>&1; then
+  export TERM=xterm-256color
+fi
 export EDITOR="nvim"
 export SUDO_EDITOR="$EDITOR"
 

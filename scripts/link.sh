@@ -30,9 +30,11 @@ link() {
 # there (lazy-lock.json, karabiner.json edits from its UI...) land in the repo.
 
 log "linking configs from $DOTFILES ($OS)"
-for app in nvim tmux btop fastfetch yazi ghostty shell; do
+for app in nvim tmux btop fastfetch yazi shell; do
   link "$app" "$HOME/.config/$app"
 done
+# No terminal emulator on a headless server.
+[ "$OS" = ubuntu ] || link ghostty "$HOME/.config/ghostty"
 link starship/starship.toml "$HOME/.config/starship.toml"
 link git/.gitconfig "$HOME/.gitconfig"
 
@@ -114,8 +116,10 @@ fi
 
 # --- wallpaper ---------------------------------------------------------------
 
+# Not on a headless server (ubuntu): no desktop.
+
 WALLPAPER="$DOTFILES/config/wallpapers/cherry-blossom.png"
-log "wallpaper: $WALLPAPER"
+[ "$OS" = ubuntu ] || log "wallpaper: $WALLPAPER"
 case "$OS" in
 macos)
   # Applied to every desktop. Spaces created later inherit it from the current one.

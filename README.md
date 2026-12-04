@@ -1,7 +1,7 @@
 # dotfiles
 
 Same config on every machine: `config/` is shared, only the install differs
-per OS (`scripts/<os>/`). macOS, Arch, NixOS and the 42 school machines — each OS has its own
+per OS (`scripts/<os>/`). macOS, Arch, NixOS, the 42 school machines and Ubuntu servers — each OS has its own
 packages and automation; home-manager/Nix is only used on NixOS, for
 personal packages, never for cross-OS tooling.
 
@@ -17,6 +17,7 @@ git clone <this repo> ~/dotfiles
 | `scripts/macos/packages.sh`  | installs Homebrew if missing, then the formulae and casks it lists   |
 | `scripts/macos/settings.sh`  | applies macOS settings with `defaults write` (Dock...)               |
 | `scripts/arch/packages.sh`   | installs the same packages with pacman, joins the tailnet (Tailscale SSH) |
+| `scripts/ubuntu/packages.sh` | Ubuntu server (VPS): CLI tools via apt + GitHub releases, no desktop packages; zsh as login shell, joins the tailnet |
 | `scripts/42/packages.sh`     | 42 school machines, no sudo: installs into `~/.local` from GitHub releases (binaries, zsh plugins, Nerd Font) |
 | `scripts/nixos/packages.sh`  | installs the personal package list below via standalone home-manager |
 | `scripts/lib.sh`             | shared helpers (`log`, `warn`, OS detection)                         |
@@ -37,6 +38,15 @@ is older than 0.11). zsh-autosuggestions/syntax-highlighting are cloned into
 shell stays bash (no `chsh`), so `config/shell/bash.sh` is what runs by
 default; type `zsh` for the zsh setup. The home is only ~5G — keep big caches
 on `/goinfre`.
+
+### Ubuntu (server)
+
+Picked when `/etc/os-release` says `ID=ubuntu`. Headless: no ghostty, zed,
+fonts, clipboard tool or wallpaper — the Nerd Font and the clipboard (OSC 52)
+come from the terminal you ssh from. apt installs what it has (names it lacks
+are skipped), GitHub releases fill in the rest into `/usr/local/bin` (yazi,
+plus nvim/fzf if too old). Sets `LANG=en_US.UTF-8`, makes zsh the login shell,
+and joins the tailnet with Tailscale SSH (sshd is left untouched).
 
 ### NixOS
 
@@ -66,7 +76,7 @@ sudo nixos-rebuild switch   # then log out and back in, for the rgb group
 | `btop/`               | `~/.config/btop`           |
 | `fastfetch/`          | `~/.config/fastfetch`      |
 | `yazi/`               | `~/.config/yazi`           |
-| `ghostty/`            | `~/.config/ghostty`        |
+| `ghostty/`            | `~/.config/ghostty` (not on Ubuntu servers) |
 | `devctl/`             | `~/.config/devctl` (Arch, NixOS) |
 | `karabiner/`          | `~/.config/karabiner` (macOS) |
 | `shell/`              | `~/.config/shell` (sourced from `~/.zshrc`) |
