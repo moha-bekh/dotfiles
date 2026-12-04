@@ -5,6 +5,7 @@ approvals_reviewer = "user"
 screen_reader_detection_done = true
 status_line = ["permissions", "five-hour-limit", "weekly-limit", "used-tokens"]
 status_line_use_colors = true
+sidebar_width_percent = 18
 
 [tui.model_availability_nux]
 "gpt-6.1-sol" = 4
@@ -55,6 +56,24 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/home/moha/dev/PI"]
+trust_level = "trusted"
+
+[projects."/Users/moha/dev/kfs"]
+trust_level = "trusted"
+
+[projects."/Users/moha/dev/stm32"]
+trust_level = "trusted"
+
+[projects."/Users/moha/dotfiles"]
+trust_level = "trusted"
+
+[projects."/Users/moha/dev/archi-bench"]
+trust_level = "trusted"
+
+[projects."/Users/moha/dev/portfolio-thomas-guenole"]
+trust_level = "trusted"
+
+[projects."/Users/moha/dev/spotflow"]
 trust_level = "trusted"
 
 [notice]

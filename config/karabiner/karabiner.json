@@ -1,5 +1,6 @@
 {
     "global": {
+        "check_for_updates": false,
         "show_in_menu_bar": false,
         "show_profile_name_in_menu_bar": true
     },
@@ -349,6 +350,15 @@
                         "vendor_id": 7504
                     },
                     "ignore": true
+                },
+                {
+                    "identifiers": {
+                        "is_keyboard": true,
+                        "product_id": 641,
+                        "vendor_id": 1452
+                    },
+                    "ignore": false,
+                    "swap_grave_accent_and_non_us_backslash": true
                 }
             ],
             "name": "Air",
